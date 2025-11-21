@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalyan Kumar Reddy - Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, #ffffff 0%, #f0f4ff 50%, #e3ecff 100%);
+            color: #1a2332;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 3D Background */
+        #vanta-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+            padding: 1.5rem 7%;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 20px rgba(74, 144, 226, 0.08);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 7%;
+            box-shadow: 0 4px 30px rgba(74, 144, 226, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: #2563eb;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            color: #1d4ed8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        nav a:hover::after {
+            width: 60%;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            width: 28px;
+            height: 20px;
+            justify-content: space-between;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: #2563eb;
+            border-radius: 3px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            min-height: 100vh;
+            padding: 140px 7% 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #1e293b;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 4rem;
+            text-align: center;
+            color: #1e293b;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            border-radius: 2px;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 968px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                width: 70%;
+                max-width: 400px;
+                height: 100vh;
+                padding: 100px 2rem 2rem;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                gap: 0;
+                border-left: 1px solid rgba(59, 130, 246, 0.2);
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            nav ul li {
+                width: 100%;
+                opacity: 0;
+                transform: translateX(50px);
+                animation: slideInRight 0.4s forwards;
+            }
+
+            nav ul.active li:nth-child(1) { animation-delay: 0.1s; }
+            nav ul.active li:nth-child(2) { animation-delay: 0.2s; }
+            nav ul.active li:nth-child(3) { animation-delay: 0.3s; }
+            nav ul.active li:nth-child(4) { animation-delay: 0.4s; }
+            nav ul.active li:nth-child(5) { animation-delay: 0.5s; }
+            nav ul.active li:nth-child(6) { animation-delay: 0.6s; }
+
+            @keyframes slideInRight {
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 1.2rem;
+                margin: 0.5rem 0;
+                border-radius: 10px;
+                width: 100%;
+                text-align: left;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* About Section */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 5rem;
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            align-items: center;
+        }
+
+        .about-content {
+            order: 1;
+            animation: slideInLeft 1s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #475569;
+        }
+
+        .profile-section {
+            order: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: slideInRight 1s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .profile-image:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 30px 80px rgba(59, 130, 246, 0.3);
+        }
+
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #3b82f6, #60a5fa, #93c5fd);
+            z-index: -1;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30px;
+            transition: transform 0.4s ease;
+        }
+
+        .profile-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .role-title {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-top: 1.5rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 2rem 2.5rem;
+            text-align: left;
+            transition: all 0.3s ease;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .skill-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.2);
+            border-left-width: 6px;
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .skill-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .project-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .project-content p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: #2563eb;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            background: #3b82f6;
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+
+        .btn-secondary:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Publications Section */
+        .publications-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            max-width: 1000px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .publication-card {
+            background: white;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .publication-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .publication-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        .publication-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .publication-card p {
+            color: #64748b;
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .publication-preview {
+            transition: all 0.3s ease;
+        }
+
+        .publication-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            margin-top: 0;
+        }
+
+        .publication-card.expanded .publication-details {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 1.5rem;
+        }
+
+        .publication-card.expanded .publication-preview {
+            opacity: 0.7;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #3b82f6;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .toggle-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            background: #2563eb;
+        }
+
+        /* Contact Section */
+        .contact-form {
+            background: white;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            max-height: 300px;
+            line-height: 1.6;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        select option {
+            background: white;
+            color: #1e293b;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .linkedin-icon {
+            background: linear-gradient(135deg, #0077b5, #00a0dc);
+        }
+        
+        .github-icon {
+            background: linear-gradient(135deg, #333, #666);
+        }
+        
+        .instagram-icon {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+        
+        .email-icon {
+            background: linear-gradient(135deg, #ea4335, #fbbc05);
+        }
+        
+        .phone-icon {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+
+        /* Video Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 800px;
+        }
+
+        .close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            h1 { 
+                font-size: 2.5rem; 
+            }
+            
+            h2 { 
+                font-size: 2rem; 
+            }
+
+            section {
+                padding: 100px 5% 60px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .about-content {
+                text-align: center;
+            }
+
+            .about-content p {
+                text-align: center;
+            }
+
+            .profile-section {
+                order: -1;
+            }
+
+            .profile-image {
+                width: 280px;
+                height: 280px;
+                margin: 0 auto;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .project-card {
+                height: auto;
+                min-height: 280px;
+            }
+
+            .skills-grid {
+                gap: 1.5rem;
+            }
+
+            .skill-card {
+                padding: 1.5rem;
+            }
+
+            .publications-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .social-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .social-icon {
+                width: 50px;
+                height: 50px;
+            }
+
+            nav ul li a {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 { 
+                font-size: 1.8rem; 
+                letter-spacing: 0.5px;
+                padding: 0 1rem;
+            }
+            
+            h2 { 
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            section {
+                padding: 80px 4% 50px;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .about-content h1 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .about-content p {
+                font-size: 0.95rem;
+                line-height: 1.7;
+                margin-bottom: 1.2rem;
+            }
+
+            .profile-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .role-title {
+                font-size: 1rem;
+            }
+
+            .skill-card {
+                padding: 1.2rem;
+            }
+
+            .skill-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .skill-card p {
+                font-size: 0.85rem;
+            }
+
+            .project-card {
+                height: auto;
+                padding: 1.5rem;
+            }
+
+            .project-icon {
+                font-size: 2rem;
+            }
+
+            .project-content h3 {
+                font-size: 1.15rem;
+            }
+
+            .project-content p {
+                font-size: 0.85rem;
+                line-height: 1.6;
+            }
+
+            .project-tag {
+                font-size: 0.7rem;
+                padding: 0.35rem 0.7rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            .publications-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                justify-content: center;
+            }
+
+            .publication-card {
+                max-width: 100%;
+                padding: 1.5rem;
+            }
+
+            .publication-card h3 {
+                font-size: 1rem;
+            }
+
+            .publication-card h4 {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            .publication-card p {
+                font-size: 0.85rem;
+            }
+
+            .toggle-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1.3rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                font-size: 0.9rem;
+                padding: 0.9rem;
+            }
+
+            .social-links {
+                gap: 0.8rem;
+            }
+
+            .social-icon {
+                width: 45px;
+                height: 45px;
+            }
+
+            .social-icon svg,
+            .social-icon img {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background -->
+    <div id="vanta-bg"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Kalyan Kumar</div>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="nav-menu">
+                <li><a href="#about" onclick="scrollToSection('about')">About</a></li>
+                <li><a href="#skills" onclick="scrollToSection('skills')">Skills</a></li>
+                <li><a href="#projects" onclick="scrollToSection('projects')">Projects</a></li>
+                <li><a href="#publications" onclick="scrollToSection('publications')">Publications</a></li>
+                <li><a href="https://drive.google.com/file/d/1vQdSH85HHY9rfGzN2SS7wDXF8za-imOV/view?usp=sharing" target="_blank">Resume</a></li>
+                <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section id="about">
+        <h1>Kalyan Kumar Reddy Muli</h1>
+        <div class="about-container">
+            <div class="about-content">
+               <p>I'm a passionate Full Stack Developer and Data Scientist with a strong foundation in both software engineering and machine learning. I specialize in building intelligent, data-driven applications using modern frontend frameworks and scalable backend systems.</p>
+
+<p>With hands-on experience in deploying machine learning models, crafting clean UIs, and working with cloud tools, I bridge the gap between development and data science. I'm driven by a desire to build impactful solutions, automate processes, and extract meaningful insights from data.</p>
+
+<p>Beyond coding, I enjoy hackathons, open-source contributions, and sharing knowledge through workshops constantly staying updated with emerging tech trends.</p>
+            </div>
+            <div class="profile-section">
+               <div class="profile-image">
+    <img src="kalyan-image.jpg" alt="Kalyan Kumar"
+         style="width: 100%; height: 100%; object-fit: cover; object-position: center 10%;">
+</div>
+                <p class="role-title">Full Stack Developer & Data Scientist</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>📊 Data Analytics</h3>
+                <p>Python, SQL, Pandas, NumPy, Matplotlib, Seaborn, Excel, Power BI</p>
+            </div>
+            <div class="skill-card">
+                <h3>🎯 Machine Learning</h3>
+                <p>Scikit-learn, TensorFlow, PyTorch, Keras, Data Mining, Predictive Modeling</p>
+            </div>
+            <div class="skill-card">
+                <h3>🌐 Frontend Development</h3>
+                <p>HTML, CSS, JavaScript, React.js, Bootstrap</p>
+            </div>
+            <div class="skill-card">
+                <h3>⚙️ Backend Development</h3>
+                <p>Python, Flask, RESTful APIs</p>
+            </div>
+            <div class="skill-card">
+                <h3>🗄️ Database Management</h3>
+                <p>MySQL, MongoDB, PostgreSQL</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-content">
+                    <span class="project-icon">🤖</span>
+                    <h3>Multi Modal AI Platform</h3>
+                    <p>AI-powered web platform integrating Salesforce BLIP for image captioning, GPT-3 for story generation, multi-language translation, and text-to-audio conversion. Features advanced RAG chatbot via Google Gemini API, text-to-image generation using Stable Diffusion, secure authentication, and comprehensive history tracking.</p>
+                    <div>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Flask</span>
+                        <span class="project-tag">MySQL</span>
+                        <span class="project-tag">RAG</span>
+                        <span class="project-tag">AI</span>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="https://github.com/KalyanKumarReddy9/AI-Multi-Modal.git" class="btn" target="_blank">View Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <span class="project-icon">🏥</span>
+                    <h3>Health Guard AI</h3>
+                    <p>AI-powered diagnostic platform using ML (SVM & Logistic Regression) achieving 88% accuracy for Parkinson's, 84% for Heart Disease, and 82% for Diabetes. Features interactive dashboards for patients & doctors with real-time analytics, prediction trends, confidence scores, appointment scheduling, and chat features via WebSockets.</p>
+                    <div>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Flask</span>
+                        <span class="project-tag">MongoDB</span>
+                        <span class="project-tag">ML</span>
+                        <span class="project-tag">Healthcare</span>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="https://huggingface.co/spaces/kalyan9/HealthGuard-AI/tree/main" class="btn" target="_blank">View Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <span class="project-icon">✉️</span>
+                    <h3>Smart Email Notification</h3>
+                    <p>Flask-based web application with OAuth Gmail authentication and Google Sheets integration. Features AI-powered email summarization using OpenRouter/GPT-4o, classifying emails by urgency, action items, and categories. Includes dark mode toggle, modern UI, and automated spreadsheet tracking for structured insights storage.</p>
+                    <div>
+                        <span class="project-tag">Flask</span>
+                        <span class="project-tag">Gmail API</span>
+                        <span class="project-tag">Google Sheets</span>
+                        <span class="project-tag">AI</span>
+                        <span class="project-tag">OAuth</span>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="https://github.com/KalyanKumarReddy9/Smart-Email-Notification.git" class="btn" target="_blank">View Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <span class="project-icon">📊</span>
+                    <h3>Blinkit Dashboard</h3>
+                    <p>Interactive Power BI dashboard analyzing e-commerce sales data with dynamic visualizations and real-time insights. Features include sales trend analysis, customer behavior tracking, product performance metrics, revenue forecasting, and regional distribution charts. Delivers comprehensive analytics for data-driven business decisions and performance monitoring.</p>
+                    <div>
+                        <span class="project-tag">Power BI</span>
+                        <span class="project-tag">Analytics</span>
+                        <span class="project-tag">DAX</span>
+                        <span class="project-tag">Visualization</span>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="https://github.com/KalyanKumarReddy9/blinkit_dashboard.git" class="btn" target="_blank">View Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <span class="project-icon">🔐</span>
+                    <h3>Smart Credential Fetcher</h3>
+                    <p>Automated credential retrieval system via Telegram Bot integrated with Google Sheets and n8n workflow. Users request account details through Telegram, and the bot securely fetches matching credentials (email, GitHub, etc.) from Google Sheets with proper error handling for invalid requests. Built for educational purposes demonstrating no-code automation workflows.</p>
+                    <div>
+                        <span class="project-tag">Telegram Bot</span>
+                        <span class="project-tag">n8n</span>
+                        <span class="project-tag">Google Sheets</span>
+                        <span class="project-tag">Automation</span>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="https://github.com/KalyanKumarReddy9/Credentials-n8n.git" class="btn" target="_blank">View Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <span class="project-icon">🎯</span>
+                    <h3>AI Productivity Suite</h3>
+                    <p>Comprehensive AI-powered productivity platform designed for students with intelligent study tools, automated task management, and personalized learning assistance. Features include AI-driven note summarization, smart scheduling, study session tracking, assignment reminders, focus time analytics, and interactive learning modules to enhance academic performance and time management.</p>
+                    <div>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">AI</span>
+                        <span class="project-tag">Machine Learning</span>
+                        <span class="project-tag">Productivity</span>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="https://github.com/KalyanKumarReddy9/Ai_Productivity_Suite_For_Students" class="btn" target="_blank">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications">
+        <h2>Publications</h2>
+        <div class="publications-grid">
+            <div class="publication-card" onclick="togglePublication(this)">
+                <div class="publication-preview">
+                    <h3>📜 Patent</h3>
+                    <h4>"AI-Based Hybrid Solution for Indian Currency Authentication"</h4>
+                    <p><strong>Patent No:</strong> 202541047463 A</p>
+                    <p><strong>Filed:</strong> May 2025</p>
+                </div>
+                <div class="publication-details">
+                    <p style="margin-top: 1rem; line-height: 1.6;">The AI-Based Hybrid Solution utilizes SqueezeNet for feature extraction & employs Support Vector Machine for classification, achieving 96.7% accuracy. This innovative approach enhances the reliability and efficiency of currency verification processes.</p>
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <a href="https://drive.google.com/file/d/18BDMTQD2cWMZHG_f12M3XmazUOfCfpd_/view?usp=drive_link" class="btn" target="_blank">View Patent</a>
+                    </div>
+                </div>
+                <button class="toggle-btn">+</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-form">
+            <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="submitForm(event)">
+                 <input type="hidden" name="access_key" value="a4238201-f903-41e5-a90e-5d0374e17355">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Your Name" pattern="[A-Za-z\s]+" title="Name should only contain letters and spaces" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Your Email" pattern="[a-zA-Z0-9._%+-]+@gmail\.com$" title="Email must be a valid Gmail address (e.g., example@gmail.com)" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" name="phone" placeholder="Phone Number (10 digits)" pattern="[0-9]{10}" title="Phone number must be exactly 10 digits" maxlength="10">
+                </div>
+                <div class="form-group">
+                    <select id="purpose" name="purpose" required>
+                        <option value="">Select Work Purpose</option>
+                        <option value="job-opportunity">Job Opportunity</option>
+                        <option value="freelance-project">Freelance Project</option>
+                        <option value="collaboration">Collaboration</option>
+                        <option value="consultation">Consultation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+
+        <p style="margin: 1.5rem 0; font-size: 1.05rem; color: #475569;">📧 kalyankumar.muli64@gmail.com</p>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/muli-kalyan-kumar-reddy-bbb186269/" class="social-icon linkedin-icon" title="LinkedIn" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+            </a>
+            <a href="https://github.com/KalyanKumarReddy9" class="social-icon github-icon" title="GitHub" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/itz_me.kalyan/" class="social-icon instagram-icon" title="Instagram" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+           <a href="mailto:kalyankumar.muli64@gmail.com" class="social-icon email-icon" title="Gmail" target="_blank">
+  <img src="https://www.svgrepo.com/show/303161/gmail-icon-logo.svg" alt="Gmail" width="24" height="24">
+</a>
+
+            <a href="tel:+91 83410 83203" class="social-icon phone-icon" title="Phone">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeVideoModal()">&times;</span>
+            <video id="demoVideo" width="100%" controls>
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Initialize 3D Background
+        VANTA.BIRDS({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            backgroundColor: 0xf0f4ff,
+            color1: 0x3b82f6,
+            color2: 0x60a5fa,
+            colorMode: "lerp",
+            birdSize: 1.20,
+            wingSpan: 20.00,
+            speedLimit: 5.00,
+            separation: 30.00,
+            alignment: 30.00,
+            cohesion: 30.00,
+            quantity: 3.00
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            const hamburger = document.querySelector('.hamburger');
+            if (navMenu && hamburger) {
+                navMenu.classList.toggle('active');
+                hamburger.classList.toggle('active');
+            }
+        }
+
+        // Smooth scrolling with menu close
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+            // Close mobile menu after clicking
+            const navMenu = document.getElementById('nav-menu');
+            const hamburger = document.querySelector('.hamburger');
+            if (navMenu && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        }
+
+        // Publications toggle function
+        function togglePublication(card) {
+            const isExpanded = card.classList.contains('expanded');
+            const toggleBtn = card.querySelector('.toggle-btn');
+            
+            if (isExpanded) {
+                card.classList.remove('expanded');
+                toggleBtn.textContent = '+';
+            } else {
+                card.classList.add('expanded');
+                toggleBtn.textContent = '−';
+            }
+        }
+
+        // Form submission
+        function submitForm(event) {
+            event.preventDefault();
+
+            const formData = {
+                access_key: document.querySelector('input[name="access_key"]').value,
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                purpose: document.getElementById('purpose').value,
+                message: document.getElementById('message').value
+            };
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('✅ Thank you for your message! I will get back to you soon.');
+                    document.getElementById('contactForm').reset();
+                } else {
+                    alert('⚠️ There was an error sending your message. Please try again later.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('⚠️ There was an error sending your message. Please try again later.');
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Observe cards for scroll animations
+            const cards = document.querySelectorAll('.skill-card, .project-card, .publication-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = `all 0.6s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s`;
+                observer.observe(card);
+            });
+
+            // Parallax effect for sections
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('section');
+                
+                parallaxElements.forEach((element, index) => {
+                    const speed = 0.5;
+                    const yPos = -(scrolled * speed);
+                    element.style.transform = `translateY(${yPos * 0.1}px)`;
+                });
+            });
+
+            // Add hover tilt effect to cards
+            const allCards = document.querySelectorAll('.skill-card, .publication-card');
+            allCards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = (y - centerY) / 10;
+                    const rotateY = (centerX - x) / 10;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+                });
+            });
+        });
+
+        // Cursor trail effect (optional cool feature)
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.createElement('div');
+            cursor.style.cssText = `
+                position: fixed;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: rgba(59, 130, 246, 0.5);
+                pointer-events: none;
+                left: ${e.clientX}px;
+                top: ${e.clientY}px;
+                z-index: 9999;
+                animation: fadeOut 1s forwards;
+            `;
+            document.body.appendChild(cursor);
+            
+            setTimeout(() => cursor.remove(), 1000);
+        });
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: scale(2);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html> 
